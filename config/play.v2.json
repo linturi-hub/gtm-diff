@@ -1,0 +1,17 @@
+{
+  "version": "v2",
+  "description": "Proposed play: smaller companies, wider signal window (sample data)",
+  "company_size": { "min": 100, "max": 5000 },
+  "signal_freshness": { "max_age_days": 30 },
+  "industry": { "allow": ["software", "fintech", "healthcare", "logistics"] },
+  "exclude_customers": true,
+  "check_parent_child": true,
+  "check_duplicates": true,
+  "stale_contact": { "enabled": true, "max_age_days": 90 },
+  "allow_reassign_owned": false,
+  "required_fields": {
+    "enabled": true,
+    "fields": ["domain", "industry", "employee_count", "region", "contact_name", "contact_title"]
+  },
+  "routing": { "enterprise_min_employees": 1000 }
+}

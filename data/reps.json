@@ -1,0 +1,14 @@
+{
+  "label": "sample data",
+  "note": "All reps are fictional.",
+  "reps": [
+    { "id": "rep_1", "name": "Maren Oduya", "region": "NA", "segment": "mid_market", "capacity": 14 },
+    { "id": "rep_2", "name": "Theo Valcourt", "region": "NA", "segment": "mid_market", "capacity": 16 },
+    { "id": "rep_3", "name": "Isla Brandvold", "region": "NA", "segment": "enterprise", "capacity": 14 },
+    { "id": "rep_4", "name": "Dario Penhallow", "region": "EMEA", "segment": "mid_market", "capacity": 9 },
+    { "id": "rep_5", "name": "Noor Castellane", "region": "EMEA", "segment": "mid_market", "capacity": 10 },
+    { "id": "rep_6", "name": "Felix Amundarain", "region": "EMEA", "segment": "enterprise", "capacity": 10 },
+    { "id": "rep_7", "name": "Priya Lindqvarn", "region": "APAC", "segment": "mid_market", "capacity": 9 },
+    { "id": "rep_8", "name": "Owen Takemori", "region": "APAC", "segment": "enterprise", "capacity": 8 }
+  ]
+}
