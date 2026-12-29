@@ -37,9 +37,9 @@
   }
   var LEGAL_SUFFIXES = /* @__PURE__ */ new Set(["inc", "llc", "ltd", "limited", "corp", "corporation", "co", "gmbh", "plc"]);
   function normaliseName(name) {
-    const words = name.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim().split(" ");
-    while (words.length > 1 && LEGAL_SUFFIXES.has(words[words.length - 1])) words.pop();
-    return words.join(" ");
+    const words2 = name.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim().split(" ");
+    while (words2.length > 1 && LEGAL_SUFFIXES.has(words2[words2.length - 1])) words2.pop();
+    return words2.join(" ");
   }
   function groupBy(accounts2, keyOf) {
     const groups = /* @__PURE__ */ new Map();
@@ -357,6 +357,130 @@
       return { account_id: account.id, change, before: b, after: a, why: explain(change, b, a) };
     });
     return { before, after, accounts: rows, counts };
+  }
+
+  // src/report.ts
+  var LOAD_CHANGE = 0.2;
+  var num = (n) => n.toLocaleString("en-US");
+  var accountsWord = (n) => `${num(n)} account${n === 1 ? "" : "s"}`;
+  var wasWere = (n) => `${num(n)} ${n === 1 ? "was" : "were"}`;
+  var words = (id) => id.replace(/_/g, " ");
+  function list(items) {
+    if (items.length < 2) return items.join("");
+    if (items.length === 2) return items.join(" and ");
+    return `${items.slice(0, -1).join(", ")}, and ${items[items.length - 1]}`;
+  }
+  var every = (n) => n === 2 ? "both" : `all ${num(n)}`;
+  function changedRules(v12, v23) {
+    const changes = [];
+    const number = (label, a, b, unit = "") => {
+      if (a !== b) changes.push(`${label} from ${num(a)} to ${num(b)}${unit}`);
+    };
+    const toggle = (label, a, b) => {
+      if (a !== b) changes.push(`${label} from ${a ? "on" : "off"} to ${b ? "on" : "off"}`);
+    };
+    const set = (label, a, b) => {
+      const added = b.filter((x) => !a.includes(x)).map(words);
+      const removed = a.filter((x) => !b.includes(x)).map(words);
+      const details = [
+        ...added.length ? [`added ${list(added)}`] : [],
+        ...removed.length ? [`removed ${list(removed)}`] : []
+      ];
+      if (details.length) changes.push(`${label} from ${a.length} to ${b.length} (${details.join("; ")})`);
+    };
+    number("minimum employees", v12.company_size.min, v23.company_size.min);
+    number("maximum employees", v12.company_size.max, v23.company_size.max);
+    number("signal window", v12.signal_freshness.max_age_days, v23.signal_freshness.max_age_days, " days");
+    number("contact title age limit", v12.stale_contact.max_age_days, v23.stale_contact.max_age_days, " days");
+    number("enterprise cut-off", v12.routing.enterprise_min_employees, v23.routing.enterprise_min_employees, " employees");
+    set("allowed industries", v12.industry.allow, v23.industry.allow);
+    toggle("exclude customers", v12.exclude_customers, v23.exclude_customers);
+    toggle("check parent and child", v12.check_parent_child, v23.check_parent_child);
+    toggle("block duplicates", v12.check_duplicates, v23.check_duplicates);
+    toggle("block stale contacts", v12.stale_contact.enabled, v23.stale_contact.enabled);
+    toggle("require key fields", v12.required_fields.enabled, v23.required_fields.enabled);
+    set("required fields", v12.required_fields.fields, v23.required_fields.fields);
+    toggle("reassign owned accounts", v12.allow_reassign_owned, v23.allow_reassign_owned);
+    return changes;
+  }
+  function rulesSentence(changes) {
+    if (changes.length === 0) return "No rules differ between v1 and v2.";
+    if (changes.length === 1) return `v2 changes one rule: ${changes[0]}.`;
+    return `v2 changes ${changes.length} rules: ${list(changes)}.`;
+  }
+  function countsSentence(diff2) {
+    const { removed, added, moved, unchanged } = diff2.counts;
+    const total = accountsWord(diff2.accounts.length);
+    if (removed + added + moved === 0) return `No accounts were dropped or added, and all ${total} stayed the same.`;
+    const parts = [`${wasWere(removed)} dropped`, `${wasWere(added)} added`];
+    if (moved > 0) parts.push(`${num(moved)} moved to another rep`);
+    parts.push(`${num(unchanged)} stayed the same`);
+    return `Out of ${total}, ${list(parts)}.`;
+  }
+  function groupSentence(diff2, accounts2, v23) {
+    const { removed, added } = diff2.counts;
+    const affectedIds = new Set(diff2.accounts.filter((d) => d.change === "added" || d.change === "removed").map((d) => d.account_id));
+    const affected = accounts2.filter((a) => affectedIds.has(a.id));
+    if (affected.length === 0) return null;
+    const dimensions = [
+      { name: "region", of: (a) => a.region },
+      { name: "segment", of: (a) => segmentOf(a, v23)?.replace("_", "-") ?? null },
+      { name: "industry", of: (a) => a.industry && words(a.industry) }
+    ];
+    const what = removed === 0 ? "added" : added === 0 ? "dropped" : "dropped or added";
+    let best = null;
+    for (const { name, of } of dimensions) {
+      for (const value of new Set(affected.map(of))) {
+        if (value === null) continue;
+        const count = affected.filter((a) => of(a) === value).length;
+        const all = accounts2.filter((a) => of(a) === value).length;
+        if (count * 3 < affected.length * 2) continue;
+        if (!best || count > best.count || count === best.count && all < best.all) {
+          best = { label: `the ${value} ${name}`, count, all };
+        }
+      }
+    }
+    if (!best) return "The change is spread fairly evenly, and no region, segment or industry clearly stands out.";
+    const subject = affected.length === 1 ? `The one account ${what} is` : best.count === affected.length ? `${affected.length === 2 ? "Both" : `All ${num(affected.length)}`} accounts ${what} are` : `${num(best.count)} of the ${num(affected.length)} accounts ${what} are`;
+    return `${subject} in ${best.label}, which holds ${num(best.all)} of all ${accountsWord(accounts2.length)}.`;
+  }
+  function repSentence(diff2, reps2) {
+    const names = new Map(reps2.map((r) => [r.id, r.name]));
+    const flagged = diff2.before.loads.flatMap((before, i) => {
+      const after = diff2.after.loads[i];
+      const change = Math.abs(after.total - before.total);
+      return change > before.total * LOAD_CHANGE ? [`${names.get(before.rep_id) ?? before.rep_id} (${num(before.total)} to ${num(after.total)})`] : [];
+    });
+    if (flagged.length === 0) return "No rep's account count changes by more than 20 percent.";
+    return flagged.length === 1 ? `The account count changes by more than 20 percent for ${flagged[0]}, so this rep's load should be checked before launch.` : `The account count changes by more than 20 percent for ${list(flagged)}, so their load should be checked before launch.`;
+  }
+  function insightSentence(diff2, rulesChanged) {
+    const before = diff2.before.summary.routed;
+    const after = diff2.after.summary.routed;
+    const { removed, added } = diff2.counts;
+    if (!rulesChanged) return `The two versions give the same list of ${accountsWord(after)}.`;
+    if (removed + added === 0) return `The change neither narrows nor widens the list, which stays at ${accountsWord(after)}.`;
+    const size = after === before ? `The list stays at ${accountsWord(after)}` : `The change ${after > before ? "widens" : "narrows"} the list from ${num(before)} to ${accountsWord(after)}`;
+    if (removed === 0) return `${size}, and it removes none.`;
+    const failing = diff2.accounts.filter((d) => d.change === "removed" && d.after.status === "blocked").length;
+    if (failing === removed) {
+      return removed === 1 ? `${size}, and the one dropped account fails a changed rule, so it is the kind the change was meant to remove.` : `${size}, and ${every(removed)} dropped accounts fail a changed rule, so they are the kind the change was meant to remove.`;
+    }
+    if (failing === 0) {
+      return removed === 1 ? `${size}, but the one dropped account still passes every rule and was left without a rep, so it is not one the rules were meant to remove.` : `${size}, but ${every(removed)} dropped accounts still pass every rule and were left without a rep, so they are not ones the rules were meant to remove.`;
+    }
+    return `${size}, but only ${num(failing)} of the ${num(removed)} dropped accounts ${failing === 1 ? "fails" : "fail"} a changed rule, and the rest still pass every rule but were left without a rep.`;
+  }
+  function buildReport(diff2, accounts2, reps2, v12, v23) {
+    const changes = changedRules(v12, v23);
+    return [
+      rulesSentence(changes),
+      countsSentence(diff2),
+      groupSentence(diff2, accounts2, v23),
+      repSentence(diff2, reps2),
+      insightSentence(diff2, changes.length > 0),
+      "Based on made-up sample accounts."
+    ].filter((s) => s !== null).join(" ");
   }
 
   // data/accounts.json
@@ -778,6 +902,19 @@
     $("message").hidden = messages.length === 0;
     $("message").textContent = messages.join(" ");
   }
+  function renderReport() {
+    $("report").textContent = buildReport(diff, accounts, reps, v1, v22);
+    $("copy-status").textContent = "";
+  }
+  async function copyReport() {
+    try {
+      await navigator.clipboard.writeText($("report").textContent);
+      $("copy-status").textContent = "Copied.";
+    } catch {
+      getSelection()?.selectAllChildren($("report"));
+      $("copy-status").textContent = "Could not copy. The text is selected, so you can copy it yourself.";
+    }
+  }
   function renderReps() {
     table(
       "reps",
@@ -900,11 +1037,13 @@
     diff = diffPlays(accounts, reps, today, v1, v22);
     for (const sync of syncers) sync();
     renderSummary();
+    renderReport();
     renderReps();
     renderAccounts();
   }
   $("today").textContent = today;
   buildControls();
+  $("copy-report").addEventListener("click", copyReport);
   $("filter").addEventListener("change", renderAccounts);
   $("search").addEventListener("input", renderAccounts);
   $("why").addEventListener("click", (e) => {

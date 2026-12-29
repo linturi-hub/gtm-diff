@@ -27,6 +27,8 @@ To see the page locally, open `docs/index.html` in a browser.
 2. **Routing.** Accounts that pass are sorted by signal (trial, then pricing page, then hiring), then by newest signal, then by id. Each goes to a rep with the same region and segment (`src/routing.ts`). If two reps share a patch, the account id picks which one is tried first, so adding one account does not reshuffle everyone. Accounts a rep already owns count towards capacity. When a patch is full, the account is reported as unrouted.
 3. **Diff.** `src/diff.ts` runs both versions and compares the result for each account.
 
+The page also writes a short change report: one paragraph built from fixed templates in `src/report.ts`, with a button to copy it.
+
 An account can be removed even though v2 only loosens the rules. It still passes, but higher-priority accounts have taken the last places. The proposed v2 has two of these.
 
 Thresholds and switches are in `config/play.v1.json` and `config/play.v2.json`. The proposed v2 lowers the minimum size from 200 to 100 employees and widens the signal window from 14 to 30 days.

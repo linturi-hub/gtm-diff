@@ -1,5 +1,6 @@
 import { diffPlays } from "../src/diff.ts";
 import type { AccountDiff, AccountOutcome, Diff, RunSummary } from "../src/diff.ts";
+import { buildReport } from "../src/report.ts";
 import { SIGNAL_LABELS } from "../src/rules.ts";
 import { accounts, reps, today, v1, v2 as proposed } from "../src/sample.ts";
 import type { PlayConfig } from "../src/types.ts";
@@ -137,6 +138,22 @@ function renderSummary(): void {
   $("message").textContent = messages.join(" ");
 }
 
+function renderReport(): void {
+  $("report").textContent = buildReport(diff, accounts, reps, v1, v2);
+  $("copy-status").textContent = "";
+}
+
+async function copyReport(): Promise<void> {
+  try {
+    await navigator.clipboard.writeText($("report").textContent!);
+    $("copy-status").textContent = "Copied.";
+  } catch {
+    // Clipboard access can be refused. Select the text so it can be copied by hand.
+    getSelection()?.selectAllChildren($("report"));
+    $("copy-status").textContent = "Could not copy. The text is selected, so you can copy it yourself.";
+  }
+}
+
 function renderReps(): void {
   table("reps",
     [{ text: "Rep" }, { text: "Patch" }, { text: "Capacity", num: true }, { text: "v1", num: true }, { text: "v2", num: true }, { text: "Change", num: true }, { text: "v2 warning" }],
@@ -262,12 +279,14 @@ function update(): void {
   diff = diffPlays(accounts, reps, today, v1, v2);
   for (const sync of syncers) sync();
   renderSummary();
+  renderReport();
   renderReps();
   renderAccounts();
 }
 
 $("today").textContent = today;
 buildControls();
+$("copy-report").addEventListener("click", copyReport);
 $("filter").addEventListener("change", renderAccounts);
 $("search").addEventListener("input", renderAccounts);
 $("why").addEventListener("click", (e) => { if (e.target === $("why")) $<HTMLDialogElement>("why").close(); });
