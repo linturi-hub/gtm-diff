@@ -32,7 +32,7 @@ describe("change report", () => {
   });
 
   it("the committed v1 and v2, with several rules changed", () => {
-    expect(sampleReport(sample.v2)).toMatchInlineSnapshot(`"v2 changes 2 rules: minimum employees from 200 to 100 and signal window from 14 to 30 days. Out of 200 accounts, 2 were dropped, 14 were added, 2 moved to another rep, and 182 stayed the same. 12 of the 16 accounts dropped or added are in the mid-market segment, which holds 130 of all 200 accounts. The account count changes by more than 20 percent for Theo Valcourt (10 to 16), Noor Castellane (8 to 10), and Owen Takemori (6 to 8), so their load should be checked before launch. The change widens the list from 33 to 45 accounts, but both dropped accounts still pass every rule and were left without a rep, so they are not ones the rules were meant to remove. Based on made-up sample accounts."`);
+    expect(sampleReport(sample.v2)).toMatchInlineSnapshot(`"v2 changes 2 rules: minimum employees from 200 to 100 and signal window from 14 to 30 days. Out of 200 accounts, 2 were dropped, 14 were added, 2 moved to another rep, and 182 stayed the same. 12 of the 16 accounts dropped or added are in the mid-market segment, which holds 130 of all 200 accounts. The account count changes by more than 20 percent for Theo Valcourt (10 to 16), Noor Castellane (8 to 10), and Owen Takemori (6 to 8), so their load should be checked before launch. The change widens the list from 33 to 45 accounts, but both dropped accounts were removed by routing, not by a rule: the reps for their region and segment were already full when their turn came. Based on made-up sample accounts."`);
   });
 
   it("no rules changed", () => {
@@ -139,12 +139,42 @@ describe("change report", () => {
     expect(run(5, 3)).toContain("The change is spread fairly evenly");
   });
 
-  it("separates accounts that fail a rule from accounts that lost their place", () => {
-    // One place for a rep: the older trial outranks the pricing visit once the window widens.
+  describe("why accounts were dropped", () => {
+    const wider = { signal_freshness: { max_age_days: 30 } };
+    // One free place: the older trial outranks the pricing visit once the window widens.
     const trial = account({ intent_signal_date: daysAgo(20) });
     const pricing = account({ intent_signal: "pricing_page" });
-    const text = report([trial, pricing], [rep({ capacity: 1 })], config(), config({ signal_freshness: { max_age_days: 30 } }));
-    expect(text).toContain("The list stays at 1 account, but the one dropped account still passes every rule and was left without a rep");
+
+    it("full reps", () => {
+      expect(report([trial, pricing], [rep({ capacity: 1 })], config(), config(wider))).toContain(
+        "The list stays at 1 account, but the one dropped account was removed by routing, not by a rule: the reps for its region and segment were already full when its turn came.",
+      );
+    });
+
+    it("no rep for the region and segment", () => {
+      const cutoff = config({ routing: { enterprise_min_employees: 400 } });
+      expect(report(times(2, {}), [rep()], config(), cutoff)).toContain(
+        "The change narrows the list from 2 to 0 accounts, but both dropped accounts were removed by routing, not by a rule: no rep covers their region and segment.",
+      );
+    });
+
+    it("a mix of a rule and full reps", () => {
+      const retired = account({ region: "EMEA", industry: "logistics" });
+      const v2 = config({ ...wider, industry: { allow: ["software"] } });
+      expect(report([trial, pricing, retired], [rep({ capacity: 1 }), rep({ id: "r2", region: "EMEA" })], config(), v2)).toContain(
+        "the 2 dropped accounts left for different reasons: 1 for failing a changed rule and 1 because the matching reps were already full.",
+      );
+    });
+
+    it("the two accounts dropped by the committed v2 pass every rule and have no rep because theirs are full", () => {
+      const removed = diffPlays(sample.accounts, sample.reps, sample.today, sample.v1, sample.v2).accounts.filter((d) => d.change === "removed");
+      expect(removed.map((d) => d.account_id)).toEqual(["acc_060", "acc_080"]);
+      for (const d of removed) {
+        expect(d.after.trace.every((r) => r.pass)).toBe(true);
+        expect(d.after.status).toBe("unrouted");
+        expect(d.after.routing_reason).toContain("already full");
+      }
+    });
   });
 
   it("has four to six sentences and the fixed ending for a range of settings", () => {

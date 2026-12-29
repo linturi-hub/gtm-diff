@@ -454,7 +454,20 @@
     if (flagged.length === 0) return "No rep's account count changes by more than 20 percent.";
     return flagged.length === 1 ? `The account count changes by more than 20 percent for ${flagged[0]}, so this rep's load should be checked before launch.` : `The account count changes by more than 20 percent for ${list(flagged)}, so their load should be checked before launch.`;
   }
-  function insightSentence(diff2, rulesChanged) {
+  function dropCauses(diff2, accounts2, reps2, v23) {
+    const byId2 = new Map(accounts2.map((a) => [a.id, a]));
+    const causes = { rule: 0, full: 0, uncovered: 0 };
+    for (const d of diff2.accounts) {
+      if (d.change !== "removed") continue;
+      const account = byId2.get(d.account_id);
+      const segment = segmentOf(account, v23);
+      if (d.after.status === "blocked") causes.rule++;
+      else if (reps2.some((r) => r.region === account.region && r.segment === segment)) causes.full++;
+      else causes.uncovered++;
+    }
+    return causes;
+  }
+  function insightSentence(diff2, accounts2, reps2, v23, rulesChanged) {
     const before = diff2.before.summary.routed;
     const after = diff2.after.summary.routed;
     const { removed, added } = diff2.counts;
@@ -462,14 +475,25 @@
     if (removed + added === 0) return `The change neither narrows nor widens the list, which stays at ${accountsWord(after)}.`;
     const size = after === before ? `The list stays at ${accountsWord(after)}` : `The change ${after > before ? "widens" : "narrows"} the list from ${num(before)} to ${accountsWord(after)}`;
     if (removed === 0) return `${size}, and it removes none.`;
-    const failing = diff2.accounts.filter((d) => d.change === "removed" && d.after.status === "blocked").length;
-    if (failing === removed) {
-      return removed === 1 ? `${size}, and the one dropped account fails a changed rule, so it is the kind the change was meant to remove.` : `${size}, and ${every(removed)} dropped accounts fail a changed rule, so they are the kind the change was meant to remove.`;
+    const { rule, full, uncovered } = dropCauses(diff2, accounts2, reps2, v23);
+    const one = removed === 1;
+    const dropped = one ? "the one dropped account" : `${every(removed)} dropped accounts`;
+    const their = one ? "its" : "their";
+    if (rule === removed) {
+      return `${size}, and ${dropped} ${one ? "fails" : "fail"} a changed rule, so ${one ? "it is" : "they are"} the kind the change was meant to remove.`;
     }
-    if (failing === 0) {
-      return removed === 1 ? `${size}, but the one dropped account still passes every rule and was left without a rep, so it is not one the rules were meant to remove.` : `${size}, but ${every(removed)} dropped accounts still pass every rule and were left without a rep, so they are not ones the rules were meant to remove.`;
+    if (full === removed) {
+      return `${size}, but ${dropped} ${one ? "was" : "were"} removed by routing, not by a rule: the reps for ${their} region and segment were already full when ${their} turn came.`;
     }
-    return `${size}, but only ${num(failing)} of the ${num(removed)} dropped accounts ${failing === 1 ? "fails" : "fail"} a changed rule, and the rest still pass every rule but were left without a rep.`;
+    if (uncovered === removed) {
+      return `${size}, but ${dropped} ${one ? "was" : "were"} removed by routing, not by a rule: no rep covers ${their} region and segment.`;
+    }
+    const mixed = [
+      ...rule ? [`${num(rule)} for failing a changed rule`] : [],
+      ...full ? [`${num(full)} because the matching reps were already full`] : [],
+      ...uncovered ? [`${num(uncovered)} because no rep covers the region and segment`] : []
+    ];
+    return `${size}, and the ${num(removed)} dropped accounts left for different reasons: ${list(mixed)}.`;
   }
   function buildReport(diff2, accounts2, reps2, v12, v23) {
     const changes = changedRules(v12, v23);
@@ -478,7 +502,7 @@
       countsSentence(diff2),
       groupSentence(diff2, accounts2, v23),
       repSentence(diff2, reps2),
-      insightSentence(diff2, changes.length > 0),
+      insightSentence(diff2, accounts2, reps2, v23, changes.length > 0),
       "Based on made-up sample accounts."
     ].filter((s) => s !== null).join(" ");
   }
