@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>gtm-diff (sample data)</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>gtm-diff</h1>
+  <p>Change the rules of a sales play and see which accounts would change hands before anything goes live.</p>
+  <p class="note">Sample data. All companies, people and reps are made up. "Today" is fixed at <span id="today"></span>.</p>
+</header>
+
+<div class="layout">
+  <form id="controls" aria-label="Rules for version 2">
+    <h2>Rules for v2</h2>
+    <p class="note">The v1 value is shown beside each rule. Changed rules are in bold.</p>
+    <div id="fields"></div>
+    <div class="buttons">
+      <button type="button" id="reset-v2">Reset to proposed v2</button>
+      <button type="button" id="reset-v1">Copy v1</button>
+    </div>
+  </form>
+
+  <main>
+    <section aria-labelledby="summary-h">
+      <h2 id="summary-h">What would change</h2>
+      <p id="message" class="message" role="status" hidden></p>
+      <dl id="summary" class="summary"></dl>
+      <div class="scroll"><table id="checks"></table></div>
+      <p class="note">Collisions, stale contacts and duplicates only count accounts that met the size, signal and industry rules.</p>
+    </section>
+
+    <section aria-labelledby="reps-h">
+      <h2 id="reps-h">Workload per rep</h2>
+      <div class="scroll"><table id="reps"></table></div>
+      <p class="note">Workload is accounts already owned plus accounts routed by the play. "No room" counts passing accounts that no rep on that patch could take. Reps who share a patch show the same number.</p>
+    </section>
+
+    <section aria-labelledby="accounts-h">
+      <h2 id="accounts-h">Accounts</h2>
+      <div class="filters">
+        <label>Show <select id="filter"></select></label>
+        <label>Find <input id="search" type="search" placeholder="Name or id"></label>
+      </div>
+      <p id="count" class="note" role="status"></p>
+      <table id="accounts" class="stack"></table>
+    </section>
+  </main>
+</div>
+
+<dialog id="why" aria-labelledby="why-title"></dialog>
+<script src="app.js"></script>
+</body>
+</html>
