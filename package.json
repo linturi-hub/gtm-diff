@@ -1,0 +1,23 @@
+{
+  "name": "gtm-diff",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Rule-change simulator for a sales play. Runs on made-up sample data.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "data": "node scripts/generate-data.ts",
+    "export": "node scripts/export.ts",
+    "build": "node scripts/build-page.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}
