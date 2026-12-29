@@ -1,0 +1,3736 @@
+{
+  "label": "sample data",
+  "today": "2026-12-01",
+  "rules": {
+    "labels": {
+      "company_size": "Company size",
+      "signal_freshness": "Signal freshness",
+      "industry": "Industry",
+      "existing_customer": "Existing customer",
+      "parent_child": "Parent or child is a customer",
+      "duplicate": "Duplicate record",
+      "stale_contact": "Stale contact",
+      "existing_owner": "Existing owner",
+      "required_fields": "Required fields"
+    },
+    "v1": {
+      "version": "v1",
+      "description": "Current play (sample data)",
+      "company_size": {
+        "min": 200,
+        "max": 5000
+      },
+      "signal_freshness": {
+        "max_age_days": 14
+      },
+      "industry": {
+        "allow": [
+          "software",
+          "fintech",
+          "healthcare",
+          "logistics"
+        ]
+      },
+      "exclude_customers": true,
+      "check_parent_child": true,
+      "check_duplicates": true,
+      "stale_contact": {
+        "enabled": true,
+        "max_age_days": 90
+      },
+      "allow_reassign_owned": false,
+      "required_fields": {
+        "enabled": true,
+        "fields": [
+          "domain",
+          "industry",
+          "employee_count",
+          "region",
+          "contact_name",
+          "contact_title"
+        ]
+      },
+      "routing": {
+        "enterprise_min_employees": 1000
+      }
+    },
+    "v2": {
+      "version": "v2",
+      "description": "Proposed play: smaller companies, wider signal window (sample data)",
+      "company_size": {
+        "min": 100,
+        "max": 5000
+      },
+      "signal_freshness": {
+        "max_age_days": 30
+      },
+      "industry": {
+        "allow": [
+          "software",
+          "fintech",
+          "healthcare",
+          "logistics"
+        ]
+      },
+      "exclude_customers": true,
+      "check_parent_child": true,
+      "check_duplicates": true,
+      "stale_contact": {
+        "enabled": true,
+        "max_age_days": 90
+      },
+      "allow_reassign_owned": false,
+      "required_fields": {
+        "enabled": true,
+        "fields": [
+          "domain",
+          "industry",
+          "employee_count",
+          "region",
+          "contact_name",
+          "contact_title"
+        ]
+      },
+      "routing": {
+        "enterprise_min_employees": 1000
+      }
+    }
+  },
+  "results": {
+    "v1": {
+      "summary": {
+        "routed": 33,
+        "unrouted": 0,
+        "blocked": 167,
+        "customer_collisions_caught": 10,
+        "stale_blocked": 9,
+        "duplicates_blocked": 3,
+        "customers_contacted": 0
+      },
+      "workload": [
+        {
+          "rep_id": "rep_1",
+          "capacity": 14,
+          "owned_before": 6,
+          "routed": 8,
+          "total": 14,
+          "turned_away": 0,
+          "over_capacity": false,
+          "overloaded": false
+        },
+        {
+          "rep_id": "rep_2",
+          "capacity": 16,
+          "owned_before": 4,
+          "routed": 6,
+          "total": 10,
+          "turned_away": 0,
+          "over_capacity": false,
+          "overloaded": false
+        },
+        {
+          "rep_id": "rep_3",
+          "capacity": 14,
+          "owned_before": 4,
+          "routed": 5,
+          "total": 9,
+          "turned_away": 0,
+          "over_capacity": false,
+          "overloaded": false
+        },
+        {
+          "rep_id": "rep_4",
+          "capacity": 9,
+          "owned_before": 5,
+          "routed": 4,
+          "total": 9,
+          "turned_away": 0,
+          "over_capacity": false,
+          "overloaded": false
+        },
+        {
+          "rep_id": "rep_5",
+          "capacity": 10,
+          "owned_before": 7,
+          "routed": 1,
+          "total": 8,
+          "turned_away": 0,
+          "over_capacity": false,
+          "overloaded": false
+        },
+        {
+          "rep_id": "rep_6",
+          "capacity": 10,
+          "owned_before": 3,
+          "routed": 4,
+          "total": 7,
+          "turned_away": 0,
+          "over_capacity": false,
+          "overloaded": false
+        },
+        {
+          "rep_id": "rep_7",
+          "capacity": 9,
+          "owned_before": 7,
+          "routed": 2,
+          "total": 9,
+          "turned_away": 0,
+          "over_capacity": false,
+          "overloaded": false
+        },
+        {
+          "rep_id": "rep_8",
+          "capacity": 8,
+          "owned_before": 3,
+          "routed": 3,
+          "total": 6,
+          "turned_away": 0,
+          "over_capacity": false,
+          "overloaded": false
+        }
+      ],
+      "accounts": [
+        {
+          "id": "acc_001",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "existing_customer",
+            "existing_owner"
+          ]
+        },
+        {
+          "id": "acc_002",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "parent_child"
+          ]
+        },
+        {
+          "id": "acc_003",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "parent_child"
+          ]
+        },
+        {
+          "id": "acc_004",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "parent_child"
+          ]
+        },
+        {
+          "id": "acc_005",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "existing_customer",
+            "existing_owner"
+          ]
+        },
+        {
+          "id": "acc_006",
+          "status": "routed",
+          "rep": "rep_1",
+          "failed_rules": []
+        },
+        {
+          "id": "acc_007",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "duplicate"
+          ]
+        },
+        {
+          "id": "acc_008",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "existing_customer",
+            "existing_owner"
+          ]
+        },
+        {
+          "id": "acc_009",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "duplicate"
+          ]
+        },
+        {
+          "id": "acc_010",
+          "status": "routed",
+          "rep": "rep_4",
+          "failed_rules": []
+        },
+        {
+          "id": "acc_011",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "duplicate"
+          ]
+        },
+        {
+          "id": "acc_012",
+          "status": "routed",
+          "rep": "rep_1",
+          "failed_rules": []
+        },
+        {
+          "id": "acc_013",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "company_size"
+          ]
+        },
+        {
+          "id": "acc_014",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "company_size"
+          ]
+        },
+        {
+          "id": "acc_015",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "company_size"
+          ]
+        },
+        {
+          "id": "acc_016",
+          "status": "routed",
+          "rep": "rep_3",
+          "failed_rules": []
+        },
+        {
+          "id": "acc_017",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "company_size"
+          ]
+        },
+        {
+          "id": "acc_018",
+          "status": "routed",
+          "rep": "rep_1",
+          "failed_rules": []
+        },
+        {
+          "id": "acc_019",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "signal_freshness"
+          ]
+        },
+        {
+          "id": "acc_020",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "signal_freshness"
+          ]
+        },
+        {
+          "id": "acc_021",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "signal_freshness"
+          ]
+        },
+        {
+          "id": "acc_022",
+          "status": "routed",
+          "rep": "rep_1",
+          "failed_rules": []
+        },
+        {
+          "id": "acc_023",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "stale_contact"
+          ]
+        },
+        {
+          "id": "acc_024",
+          "status": "routed",
+          "rep": "rep_4",
+          "failed_rules": []
+        },
+        {
+          "id": "acc_025",
+          "status": "routed",
+          "rep": "rep_6",
+          "failed_rules": []
+        },
+        {
+          "id": "acc_026",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "existing_owner"
+          ]
+        },
+        {
+          "id": "acc_027",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "existing_owner"
+          ]
+        },
+        {
+          "id": "acc_028",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "company_size",
+            "required_fields"
+          ]
+        },
+        {
+          "id": "acc_029",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "required_fields"
+          ]
+        },
+        {
+          "id": "acc_030",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "stale_contact",
+            "required_fields"
+          ]
+        },
+        {
+          "id": "acc_031",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "required_fields"
+          ]
+        },
+        {
+          "id": "acc_032",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "industry",
+            "required_fields"
+          ]
+        },
+        {
+          "id": "acc_033",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "signal_freshness"
+          ]
+        },
+        {
+          "id": "acc_034",
+          "status": "routed",
+          "rep": "rep_1",
+          "failed_rules": []
+        },
+        {
+          "id": "acc_035",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "company_size",
+            "parent_child"
+          ]
+        },
+        {
+          "id": "acc_036",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "signal_freshness",
+            "parent_child"
+          ]
+        },
+        {
+          "id": "acc_037",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "company_size"
+          ]
+        },
+        {
+          "id": "acc_038",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "company_size",
+            "duplicate"
+          ]
+        },
+        {
+          "id": "acc_039",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "company_size",
+            "stale_contact"
+          ]
+        },
+        {
+          "id": "acc_040",
+          "status": "routed",
+          "rep": "rep_1",
+          "failed_rules": []
+        },
+        {
+          "id": "acc_041",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "signal_freshness"
+          ]
+        },
+        {
+          "id": "acc_042",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "company_size"
+          ]
+        },
+        {
+          "id": "acc_043",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "industry",
+            "stale_contact"
+          ]
+        },
+        {
+          "id": "acc_044",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "stale_contact"
+          ]
+        },
+        {
+          "id": "acc_045",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "company_size",
+            "signal_freshness",
+            "industry",
+            "stale_contact"
+          ]
+        },
+        {
+          "id": "acc_046",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "signal_freshness",
+            "existing_customer",
+            "stale_contact",
+            "existing_owner"
+          ]
+        },
+        {
+          "id": "acc_047",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "signal_freshness"
+          ]
+        },
+        {
+          "id": "acc_048",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "company_size",
+            "signal_freshness"
+          ]
+        },
+        {
+          "id": "acc_049",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "company_size",
+            "signal_freshness",
+            "existing_customer",
+            "existing_owner"
+          ]
+        },
+        {
+          "id": "acc_050",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "company_size",
+            "signal_freshness"
+          ]
+        },
+        {
+          "id": "acc_051",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "company_size",
+            "signal_freshness",
+            "industry"
+          ]
+        },
+        {
+          "id": "acc_052",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "signal_freshness",
+            "industry"
+          ]
+        },
+        {
+          "id": "acc_053",
+          "status": "routed",
+          "rep": "rep_5",
+          "failed_rules": []
+        },
+        {
+          "id": "acc_054",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "company_size",
+            "industry",
+            "stale_contact"
+          ]
+        },
+        {
+          "id": "acc_055",
+          "status": "routed",
+          "rep": "rep_2",
+          "failed_rules": []
+        },
+        {
+          "id": "acc_056",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "stale_contact"
+          ]
+        },
+        {
+          "id": "acc_057",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "company_size",
+            "industry",
+            "existing_customer",
+            "existing_owner"
+          ]
+        },
+        {
+          "id": "acc_058",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "signal_freshness"
+          ]
+        },
+        {
+          "id": "acc_059",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "signal_freshness",
+            "stale_contact"
+          ]
+        },
+        {
+          "id": "acc_060",
+          "status": "routed",
+          "rep": "rep_2",
+          "failed_rules": []
+        },
+        {
+          "id": "acc_061",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "signal_freshness"
+          ]
+        },
+        {
+          "id": "acc_062",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "signal_freshness",
+            "industry",
+            "stale_contact",
+            "existing_owner"
+          ]
+        },
+        {
+          "id": "acc_063",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "signal_freshness"
+          ]
+        },
+        {
+          "id": "acc_064",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "signal_freshness",
+            "stale_contact"
+          ]
+        },
+        {
+          "id": "acc_065",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "company_size",
+            "signal_freshness"
+          ]
+        },
+        {
+          "id": "acc_066",
+          "status": "routed",
+          "rep": "rep_8",
+          "failed_rules": []
+        },
+        {
+          "id": "acc_067",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "existing_owner"
+          ]
+        },
+        {
+          "id": "acc_068",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "signal_freshness"
+          ]
+        },
+        {
+          "id": "acc_069",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "company_size",
+            "signal_freshness"
+          ]
+        },
+        {
+          "id": "acc_070",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "company_size",
+            "signal_freshness"
+          ]
+        },
+        {
+          "id": "acc_071",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "company_size",
+            "signal_freshness"
+          ]
+        },
+        {
+          "id": "acc_072",
+          "status": "routed",
+          "rep": "rep_8",
+          "failed_rules": []
+        },
+        {
+          "id": "acc_073",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "company_size",
+            "existing_customer",
+            "existing_owner"
+          ]
+        },
+        {
+          "id": "acc_074",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "signal_freshness",
+            "stale_contact"
+          ]
+        },
+        {
+          "id": "acc_075",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "signal_freshness",
+            "industry"
+          ]
+        },
+        {
+          "id": "acc_076",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "signal_freshness",
+            "stale_contact"
+          ]
+        },
+        {
+          "id": "acc_077",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "signal_freshness",
+            "industry"
+          ]
+        },
+        {
+          "id": "acc_078",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "company_size",
+            "signal_freshness",
+            "industry",
+            "existing_owner"
+          ]
+        },
+        {
+          "id": "acc_079",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "company_size",
+            "industry"
+          ]
+        },
+        {
+          "id": "acc_080",
+          "status": "routed",
+          "rep": "rep_7",
+          "failed_rules": []
+        },
+        {
+          "id": "acc_081",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "signal_freshness",
+            "industry"
+          ]
+        },
+        {
+          "id": "acc_082",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "signal_freshness",
+            "stale_contact"
+          ]
+        },
+        {
+          "id": "acc_083",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "company_size",
+            "industry"
+          ]
+        },
+        {
+          "id": "acc_084",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "company_size",
+            "signal_freshness"
+          ]
+        },
+        {
+          "id": "acc_085",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "company_size",
+            "signal_freshness",
+            "industry"
+          ]
+        },
+        {
+          "id": "acc_086",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "company_size",
+            "signal_freshness",
+            "existing_owner"
+          ]
+        },
+        {
+          "id": "acc_087",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "company_size",
+            "signal_freshness",
+            "stale_contact"
+          ]
+        },
+        {
+          "id": "acc_088",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "signal_freshness"
+          ]
+        },
+        {
+          "id": "acc_089",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "industry",
+            "existing_customer",
+            "existing_owner"
+          ]
+        },
+        {
+          "id": "acc_090",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "company_size",
+            "signal_freshness"
+          ]
+        },
+        {
+          "id": "acc_091",
+          "status": "routed",
+          "rep": "rep_8",
+          "failed_rules": []
+        },
+        {
+          "id": "acc_092",
+          "status": "routed",
+          "rep": "rep_3",
+          "failed_rules": []
+        },
+        {
+          "id": "acc_093",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "signal_freshness",
+            "industry",
+            "stale_contact"
+          ]
+        },
+        {
+          "id": "acc_094",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "existing_owner"
+          ]
+        },
+        {
+          "id": "acc_095",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "company_size"
+          ]
+        },
+        {
+          "id": "acc_096",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "company_size",
+            "signal_freshness"
+          ]
+        },
+        {
+          "id": "acc_097",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "stale_contact"
+          ]
+        },
+        {
+          "id": "acc_098",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "company_size",
+            "signal_freshness",
+            "industry",
+            "existing_customer",
+            "existing_owner"
+          ]
+        },
+        {
+          "id": "acc_099",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "industry"
+          ]
+        },
+        {
+          "id": "acc_100",
+          "status": "routed",
+          "rep": "rep_2",
+          "failed_rules": []
+        },
+        {
+          "id": "acc_101",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "industry",
+            "stale_contact"
+          ]
+        },
+        {
+          "id": "acc_102",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "signal_freshness"
+          ]
+        },
+        {
+          "id": "acc_103",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "signal_freshness"
+          ]
+        },
+        {
+          "id": "acc_104",
+          "status": "routed",
+          "rep": "rep_7",
+          "failed_rules": []
+        },
+        {
+          "id": "acc_105",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "company_size",
+            "required_fields"
+          ]
+        },
+        {
+          "id": "acc_106",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "company_size",
+            "signal_freshness",
+            "industry",
+            "existing_owner"
+          ]
+        },
+        {
+          "id": "acc_107",
+          "status": "routed",
+          "rep": "rep_2",
+          "failed_rules": []
+        },
+        {
+          "id": "acc_108",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "stale_contact"
+          ]
+        },
+        {
+          "id": "acc_109",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "signal_freshness",
+            "industry"
+          ]
+        },
+        {
+          "id": "acc_110",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "signal_freshness",
+            "industry",
+            "existing_customer",
+            "existing_owner"
+          ]
+        },
+        {
+          "id": "acc_111",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "signal_freshness",
+            "existing_owner"
+          ]
+        },
+        {
+          "id": "acc_112",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "company_size"
+          ]
+        },
+        {
+          "id": "acc_113",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "company_size",
+            "signal_freshness",
+            "stale_contact"
+          ]
+        },
+        {
+          "id": "acc_114",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "signal_freshness",
+            "existing_customer",
+            "existing_owner"
+          ]
+        },
+        {
+          "id": "acc_115",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "company_size",
+            "industry",
+            "existing_owner"
+          ]
+        },
+        {
+          "id": "acc_116",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "company_size",
+            "existing_owner"
+          ]
+        },
+        {
+          "id": "acc_117",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "signal_freshness",
+            "existing_owner"
+          ]
+        },
+        {
+          "id": "acc_118",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "signal_freshness"
+          ]
+        },
+        {
+          "id": "acc_119",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "signal_freshness"
+          ]
+        },
+        {
+          "id": "acc_120",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "company_size",
+            "signal_freshness",
+            "industry",
+            "required_fields"
+          ]
+        },
+        {
+          "id": "acc_121",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "signal_freshness",
+            "industry"
+          ]
+        },
+        {
+          "id": "acc_122",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "signal_freshness"
+          ]
+        },
+        {
+          "id": "acc_123",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "existing_customer",
+            "existing_owner"
+          ]
+        },
+        {
+          "id": "acc_124",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "signal_freshness"
+          ]
+        },
+        {
+          "id": "acc_125",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "company_size",
+            "signal_freshness"
+          ]
+        },
+        {
+          "id": "acc_126",
+          "status": "routed",
+          "rep": "rep_3",
+          "failed_rules": []
+        },
+        {
+          "id": "acc_127",
+          "status": "routed",
+          "rep": "rep_2",
+          "failed_rules": []
+        },
+        {
+          "id": "acc_128",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "industry"
+          ]
+        },
+        {
+          "id": "acc_129",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "signal_freshness",
+            "stale_contact",
+            "existing_owner"
+          ]
+        },
+        {
+          "id": "acc_130",
+          "status": "routed",
+          "rep": "rep_4",
+          "failed_rules": []
+        },
+        {
+          "id": "acc_131",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "industry",
+            "stale_contact"
+          ]
+        },
+        {
+          "id": "acc_132",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "company_size",
+            "signal_freshness",
+            "industry"
+          ]
+        },
+        {
+          "id": "acc_133",
+          "status": "routed",
+          "rep": "rep_6",
+          "failed_rules": []
+        },
+        {
+          "id": "acc_134",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "signal_freshness",
+            "industry",
+            "existing_customer",
+            "existing_owner"
+          ]
+        },
+        {
+          "id": "acc_135",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "company_size"
+          ]
+        },
+        {
+          "id": "acc_136",
+          "status": "routed",
+          "rep": "rep_3",
+          "failed_rules": []
+        },
+        {
+          "id": "acc_137",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "company_size",
+            "signal_freshness",
+            "industry"
+          ]
+        },
+        {
+          "id": "acc_138",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "stale_contact"
+          ]
+        },
+        {
+          "id": "acc_139",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "signal_freshness",
+            "industry"
+          ]
+        },
+        {
+          "id": "acc_140",
+          "status": "routed",
+          "rep": "rep_6",
+          "failed_rules": []
+        },
+        {
+          "id": "acc_141",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "signal_freshness",
+            "industry"
+          ]
+        },
+        {
+          "id": "acc_142",
+          "status": "routed",
+          "rep": "rep_4",
+          "failed_rules": []
+        },
+        {
+          "id": "acc_143",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "company_size",
+            "signal_freshness",
+            "industry",
+            "stale_contact",
+            "existing_owner"
+          ]
+        },
+        {
+          "id": "acc_144",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "signal_freshness",
+            "industry"
+          ]
+        },
+        {
+          "id": "acc_145",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "existing_owner"
+          ]
+        },
+        {
+          "id": "acc_146",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "company_size"
+          ]
+        },
+        {
+          "id": "acc_147",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "signal_freshness",
+            "industry"
+          ]
+        },
+        {
+          "id": "acc_148",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "existing_customer",
+            "existing_owner"
+          ]
+        },
+        {
+          "id": "acc_149",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "company_size"
+          ]
+        },
+        {
+          "id": "acc_150",
+          "status": "routed",
+          "rep": "rep_1",
+          "failed_rules": []
+        },
+        {
+          "id": "acc_151",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "company_size",
+            "signal_freshness",
+            "stale_contact"
+          ]
+        },
+        {
+          "id": "acc_152",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "company_size",
+            "industry"
+          ]
+        },
+        {
+          "id": "acc_153",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "stale_contact"
+          ]
+        },
+        {
+          "id": "acc_154",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "company_size",
+            "industry"
+          ]
+        },
+        {
+          "id": "acc_155",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "signal_freshness",
+            "industry"
+          ]
+        },
+        {
+          "id": "acc_156",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "signal_freshness"
+          ]
+        },
+        {
+          "id": "acc_157",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "industry"
+          ]
+        },
+        {
+          "id": "acc_158",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "company_size",
+            "signal_freshness",
+            "industry",
+            "existing_owner"
+          ]
+        },
+        {
+          "id": "acc_159",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "signal_freshness"
+          ]
+        },
+        {
+          "id": "acc_160",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "company_size",
+            "industry",
+            "existing_owner"
+          ]
+        },
+        {
+          "id": "acc_161",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "signal_freshness",
+            "existing_owner"
+          ]
+        },
+        {
+          "id": "acc_162",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "signal_freshness"
+          ]
+        },
+        {
+          "id": "acc_163",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "signal_freshness"
+          ]
+        },
+        {
+          "id": "acc_164",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "signal_freshness"
+          ]
+        },
+        {
+          "id": "acc_165",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "signal_freshness"
+          ]
+        },
+        {
+          "id": "acc_166",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "existing_customer",
+            "stale_contact",
+            "existing_owner"
+          ]
+        },
+        {
+          "id": "acc_167",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "signal_freshness"
+          ]
+        },
+        {
+          "id": "acc_168",
+          "status": "routed",
+          "rep": "rep_2",
+          "failed_rules": []
+        },
+        {
+          "id": "acc_169",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "company_size",
+            "signal_freshness",
+            "industry"
+          ]
+        },
+        {
+          "id": "acc_170",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "company_size",
+            "industry"
+          ]
+        },
+        {
+          "id": "acc_171",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "signal_freshness",
+            "existing_owner"
+          ]
+        },
+        {
+          "id": "acc_172",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "signal_freshness",
+            "industry",
+            "stale_contact"
+          ]
+        },
+        {
+          "id": "acc_173",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "company_size",
+            "signal_freshness",
+            "stale_contact"
+          ]
+        },
+        {
+          "id": "acc_174",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "company_size",
+            "signal_freshness",
+            "industry",
+            "existing_owner"
+          ]
+        },
+        {
+          "id": "acc_175",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "company_size",
+            "signal_freshness"
+          ]
+        },
+        {
+          "id": "acc_176",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "company_size",
+            "signal_freshness"
+          ]
+        },
+        {
+          "id": "acc_177",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "industry"
+          ]
+        },
+        {
+          "id": "acc_178",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "industry"
+          ]
+        },
+        {
+          "id": "acc_179",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "company_size"
+          ]
+        },
+        {
+          "id": "acc_180",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "company_size",
+            "existing_owner"
+          ]
+        },
+        {
+          "id": "acc_181",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "company_size",
+            "signal_freshness"
+          ]
+        },
+        {
+          "id": "acc_182",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "signal_freshness",
+            "existing_customer",
+            "stale_contact",
+            "existing_owner"
+          ]
+        },
+        {
+          "id": "acc_183",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "signal_freshness"
+          ]
+        },
+        {
+          "id": "acc_184",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "signal_freshness"
+          ]
+        },
+        {
+          "id": "acc_185",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "industry",
+            "existing_customer",
+            "existing_owner"
+          ]
+        },
+        {
+          "id": "acc_186",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "company_size",
+            "signal_freshness",
+            "stale_contact"
+          ]
+        },
+        {
+          "id": "acc_187",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "company_size"
+          ]
+        },
+        {
+          "id": "acc_188",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "company_size"
+          ]
+        },
+        {
+          "id": "acc_189",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "signal_freshness",
+            "industry"
+          ]
+        },
+        {
+          "id": "acc_190",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "signal_freshness",
+            "industry",
+            "stale_contact"
+          ]
+        },
+        {
+          "id": "acc_191",
+          "status": "routed",
+          "rep": "rep_6",
+          "failed_rules": []
+        },
+        {
+          "id": "acc_192",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "company_size",
+            "signal_freshness",
+            "stale_contact"
+          ]
+        },
+        {
+          "id": "acc_193",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "signal_freshness",
+            "stale_contact"
+          ]
+        },
+        {
+          "id": "acc_194",
+          "status": "routed",
+          "rep": "rep_1",
+          "failed_rules": []
+        },
+        {
+          "id": "acc_195",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "signal_freshness",
+            "stale_contact"
+          ]
+        },
+        {
+          "id": "acc_196",
+          "status": "routed",
+          "rep": "rep_3",
+          "failed_rules": []
+        },
+        {
+          "id": "acc_197",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "signal_freshness",
+            "stale_contact"
+          ]
+        },
+        {
+          "id": "acc_198",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "existing_owner"
+          ]
+        },
+        {
+          "id": "acc_199",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "signal_freshness",
+            "industry",
+            "stale_contact"
+          ]
+        },
+        {
+          "id": "acc_200",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "signal_freshness"
+          ]
+        }
+      ]
+    },
+    "v2": {
+      "summary": {
+        "routed": 45,
+        "unrouted": 5,
+        "blocked": 150,
+        "customer_collisions_caught": 12,
+        "stale_blocked": 14,
+        "duplicates_blocked": 4,
+        "customers_contacted": 0
+      },
+      "workload": [
+        {
+          "rep_id": "rep_1",
+          "capacity": 14,
+          "owned_before": 6,
+          "routed": 8,
+          "total": 14,
+          "turned_away": 1,
+          "over_capacity": false,
+          "overloaded": true
+        },
+        {
+          "rep_id": "rep_2",
+          "capacity": 16,
+          "owned_before": 4,
+          "routed": 12,
+          "total": 16,
+          "turned_away": 1,
+          "over_capacity": false,
+          "overloaded": true
+        },
+        {
+          "rep_id": "rep_3",
+          "capacity": 14,
+          "owned_before": 4,
+          "routed": 6,
+          "total": 10,
+          "turned_away": 0,
+          "over_capacity": false,
+          "overloaded": false
+        },
+        {
+          "rep_id": "rep_4",
+          "capacity": 9,
+          "owned_before": 5,
+          "routed": 4,
+          "total": 9,
+          "turned_away": 1,
+          "over_capacity": false,
+          "overloaded": true
+        },
+        {
+          "rep_id": "rep_5",
+          "capacity": 10,
+          "owned_before": 7,
+          "routed": 3,
+          "total": 10,
+          "turned_away": 1,
+          "over_capacity": false,
+          "overloaded": true
+        },
+        {
+          "rep_id": "rep_6",
+          "capacity": 10,
+          "owned_before": 3,
+          "routed": 5,
+          "total": 8,
+          "turned_away": 0,
+          "over_capacity": false,
+          "overloaded": false
+        },
+        {
+          "rep_id": "rep_7",
+          "capacity": 9,
+          "owned_before": 7,
+          "routed": 2,
+          "total": 9,
+          "turned_away": 3,
+          "over_capacity": false,
+          "overloaded": true
+        },
+        {
+          "rep_id": "rep_8",
+          "capacity": 8,
+          "owned_before": 3,
+          "routed": 5,
+          "total": 8,
+          "turned_away": 0,
+          "over_capacity": false,
+          "overloaded": false
+        }
+      ],
+      "accounts": [
+        {
+          "id": "acc_001",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "existing_customer",
+            "existing_owner"
+          ]
+        },
+        {
+          "id": "acc_002",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "parent_child"
+          ]
+        },
+        {
+          "id": "acc_003",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "parent_child"
+          ]
+        },
+        {
+          "id": "acc_004",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "parent_child"
+          ]
+        },
+        {
+          "id": "acc_005",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "existing_customer",
+            "existing_owner"
+          ]
+        },
+        {
+          "id": "acc_006",
+          "status": "routed",
+          "rep": "rep_1",
+          "failed_rules": []
+        },
+        {
+          "id": "acc_007",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "duplicate"
+          ]
+        },
+        {
+          "id": "acc_008",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "existing_customer",
+            "existing_owner"
+          ]
+        },
+        {
+          "id": "acc_009",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "duplicate"
+          ]
+        },
+        {
+          "id": "acc_010",
+          "status": "routed",
+          "rep": "rep_4",
+          "failed_rules": []
+        },
+        {
+          "id": "acc_011",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "duplicate"
+          ]
+        },
+        {
+          "id": "acc_012",
+          "status": "routed",
+          "rep": "rep_1",
+          "failed_rules": []
+        },
+        {
+          "id": "acc_013",
+          "status": "routed",
+          "rep": "rep_2",
+          "failed_rules": []
+        },
+        {
+          "id": "acc_014",
+          "status": "routed",
+          "rep": "rep_1",
+          "failed_rules": []
+        },
+        {
+          "id": "acc_015",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "company_size"
+          ]
+        },
+        {
+          "id": "acc_016",
+          "status": "routed",
+          "rep": "rep_3",
+          "failed_rules": []
+        },
+        {
+          "id": "acc_017",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "company_size"
+          ]
+        },
+        {
+          "id": "acc_018",
+          "status": "routed",
+          "rep": "rep_2",
+          "failed_rules": []
+        },
+        {
+          "id": "acc_019",
+          "status": "routed",
+          "rep": "rep_2",
+          "failed_rules": []
+        },
+        {
+          "id": "acc_020",
+          "status": "unrouted",
+          "rep": null,
+          "failed_rules": []
+        },
+        {
+          "id": "acc_021",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "signal_freshness"
+          ]
+        },
+        {
+          "id": "acc_022",
+          "status": "routed",
+          "rep": "rep_1",
+          "failed_rules": []
+        },
+        {
+          "id": "acc_023",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "stale_contact"
+          ]
+        },
+        {
+          "id": "acc_024",
+          "status": "routed",
+          "rep": "rep_4",
+          "failed_rules": []
+        },
+        {
+          "id": "acc_025",
+          "status": "routed",
+          "rep": "rep_6",
+          "failed_rules": []
+        },
+        {
+          "id": "acc_026",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "existing_owner"
+          ]
+        },
+        {
+          "id": "acc_027",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "existing_owner"
+          ]
+        },
+        {
+          "id": "acc_028",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "company_size",
+            "required_fields"
+          ]
+        },
+        {
+          "id": "acc_029",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "required_fields"
+          ]
+        },
+        {
+          "id": "acc_030",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "stale_contact",
+            "required_fields"
+          ]
+        },
+        {
+          "id": "acc_031",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "required_fields"
+          ]
+        },
+        {
+          "id": "acc_032",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "industry",
+            "required_fields"
+          ]
+        },
+        {
+          "id": "acc_033",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "signal_freshness"
+          ]
+        },
+        {
+          "id": "acc_034",
+          "status": "routed",
+          "rep": "rep_1",
+          "failed_rules": []
+        },
+        {
+          "id": "acc_035",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "parent_child"
+          ]
+        },
+        {
+          "id": "acc_036",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "parent_child"
+          ]
+        },
+        {
+          "id": "acc_037",
+          "status": "routed",
+          "rep": "rep_2",
+          "failed_rules": []
+        },
+        {
+          "id": "acc_038",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "duplicate"
+          ]
+        },
+        {
+          "id": "acc_039",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "stale_contact"
+          ]
+        },
+        {
+          "id": "acc_040",
+          "status": "routed",
+          "rep": "rep_1",
+          "failed_rules": []
+        },
+        {
+          "id": "acc_041",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "signal_freshness"
+          ]
+        },
+        {
+          "id": "acc_042",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "company_size"
+          ]
+        },
+        {
+          "id": "acc_043",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "industry",
+            "stale_contact"
+          ]
+        },
+        {
+          "id": "acc_044",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "stale_contact"
+          ]
+        },
+        {
+          "id": "acc_045",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "company_size",
+            "signal_freshness",
+            "industry",
+            "stale_contact"
+          ]
+        },
+        {
+          "id": "acc_046",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "signal_freshness",
+            "existing_customer",
+            "stale_contact",
+            "existing_owner"
+          ]
+        },
+        {
+          "id": "acc_047",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "signal_freshness"
+          ]
+        },
+        {
+          "id": "acc_048",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "company_size",
+            "signal_freshness"
+          ]
+        },
+        {
+          "id": "acc_049",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "signal_freshness",
+            "existing_customer",
+            "existing_owner"
+          ]
+        },
+        {
+          "id": "acc_050",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "company_size",
+            "signal_freshness"
+          ]
+        },
+        {
+          "id": "acc_051",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "signal_freshness",
+            "industry"
+          ]
+        },
+        {
+          "id": "acc_052",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "signal_freshness",
+            "industry"
+          ]
+        },
+        {
+          "id": "acc_053",
+          "status": "routed",
+          "rep": "rep_5",
+          "failed_rules": []
+        },
+        {
+          "id": "acc_054",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "company_size",
+            "industry",
+            "stale_contact"
+          ]
+        },
+        {
+          "id": "acc_055",
+          "status": "routed",
+          "rep": "rep_2",
+          "failed_rules": []
+        },
+        {
+          "id": "acc_056",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "stale_contact"
+          ]
+        },
+        {
+          "id": "acc_057",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "industry",
+            "existing_customer",
+            "existing_owner"
+          ]
+        },
+        {
+          "id": "acc_058",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "signal_freshness"
+          ]
+        },
+        {
+          "id": "acc_059",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "signal_freshness",
+            "stale_contact"
+          ]
+        },
+        {
+          "id": "acc_060",
+          "status": "unrouted",
+          "rep": null,
+          "failed_rules": []
+        },
+        {
+          "id": "acc_061",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "signal_freshness"
+          ]
+        },
+        {
+          "id": "acc_062",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "industry",
+            "stale_contact",
+            "existing_owner"
+          ]
+        },
+        {
+          "id": "acc_063",
+          "status": "routed",
+          "rep": "rep_5",
+          "failed_rules": []
+        },
+        {
+          "id": "acc_064",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "signal_freshness",
+            "stale_contact"
+          ]
+        },
+        {
+          "id": "acc_065",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "company_size",
+            "signal_freshness"
+          ]
+        },
+        {
+          "id": "acc_066",
+          "status": "routed",
+          "rep": "rep_8",
+          "failed_rules": []
+        },
+        {
+          "id": "acc_067",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "existing_owner"
+          ]
+        },
+        {
+          "id": "acc_068",
+          "status": "routed",
+          "rep": "rep_3",
+          "failed_rules": []
+        },
+        {
+          "id": "acc_069",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "company_size",
+            "signal_freshness"
+          ]
+        },
+        {
+          "id": "acc_070",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "signal_freshness"
+          ]
+        },
+        {
+          "id": "acc_071",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "company_size",
+            "signal_freshness"
+          ]
+        },
+        {
+          "id": "acc_072",
+          "status": "routed",
+          "rep": "rep_8",
+          "failed_rules": []
+        },
+        {
+          "id": "acc_073",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "company_size",
+            "existing_customer",
+            "existing_owner"
+          ]
+        },
+        {
+          "id": "acc_074",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "stale_contact"
+          ]
+        },
+        {
+          "id": "acc_075",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "signal_freshness",
+            "industry"
+          ]
+        },
+        {
+          "id": "acc_076",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "stale_contact"
+          ]
+        },
+        {
+          "id": "acc_077",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "industry"
+          ]
+        },
+        {
+          "id": "acc_078",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "company_size",
+            "signal_freshness",
+            "industry",
+            "existing_owner"
+          ]
+        },
+        {
+          "id": "acc_079",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "industry"
+          ]
+        },
+        {
+          "id": "acc_080",
+          "status": "unrouted",
+          "rep": null,
+          "failed_rules": []
+        },
+        {
+          "id": "acc_081",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "signal_freshness",
+            "industry"
+          ]
+        },
+        {
+          "id": "acc_082",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "signal_freshness",
+            "stale_contact"
+          ]
+        },
+        {
+          "id": "acc_083",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "company_size",
+            "industry"
+          ]
+        },
+        {
+          "id": "acc_084",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "signal_freshness"
+          ]
+        },
+        {
+          "id": "acc_085",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "signal_freshness",
+            "industry"
+          ]
+        },
+        {
+          "id": "acc_086",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "company_size",
+            "signal_freshness",
+            "existing_owner"
+          ]
+        },
+        {
+          "id": "acc_087",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "company_size",
+            "signal_freshness",
+            "stale_contact"
+          ]
+        },
+        {
+          "id": "acc_088",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "signal_freshness"
+          ]
+        },
+        {
+          "id": "acc_089",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "industry",
+            "existing_customer",
+            "existing_owner"
+          ]
+        },
+        {
+          "id": "acc_090",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "company_size"
+          ]
+        },
+        {
+          "id": "acc_091",
+          "status": "routed",
+          "rep": "rep_8",
+          "failed_rules": []
+        },
+        {
+          "id": "acc_092",
+          "status": "routed",
+          "rep": "rep_3",
+          "failed_rules": []
+        },
+        {
+          "id": "acc_093",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "industry",
+            "stale_contact"
+          ]
+        },
+        {
+          "id": "acc_094",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "existing_owner"
+          ]
+        },
+        {
+          "id": "acc_095",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "company_size"
+          ]
+        },
+        {
+          "id": "acc_096",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "company_size",
+            "signal_freshness"
+          ]
+        },
+        {
+          "id": "acc_097",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "stale_contact"
+          ]
+        },
+        {
+          "id": "acc_098",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "signal_freshness",
+            "industry",
+            "existing_customer",
+            "existing_owner"
+          ]
+        },
+        {
+          "id": "acc_099",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "industry"
+          ]
+        },
+        {
+          "id": "acc_100",
+          "status": "routed",
+          "rep": "rep_2",
+          "failed_rules": []
+        },
+        {
+          "id": "acc_101",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "industry",
+            "stale_contact"
+          ]
+        },
+        {
+          "id": "acc_102",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "signal_freshness"
+          ]
+        },
+        {
+          "id": "acc_103",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "signal_freshness"
+          ]
+        },
+        {
+          "id": "acc_104",
+          "status": "routed",
+          "rep": "rep_7",
+          "failed_rules": []
+        },
+        {
+          "id": "acc_105",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "company_size",
+            "required_fields"
+          ]
+        },
+        {
+          "id": "acc_106",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "industry",
+            "existing_owner"
+          ]
+        },
+        {
+          "id": "acc_107",
+          "status": "routed",
+          "rep": "rep_2",
+          "failed_rules": []
+        },
+        {
+          "id": "acc_108",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "stale_contact"
+          ]
+        },
+        {
+          "id": "acc_109",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "signal_freshness",
+            "industry"
+          ]
+        },
+        {
+          "id": "acc_110",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "signal_freshness",
+            "industry",
+            "existing_customer",
+            "existing_owner"
+          ]
+        },
+        {
+          "id": "acc_111",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "signal_freshness",
+            "existing_owner"
+          ]
+        },
+        {
+          "id": "acc_112",
+          "status": "routed",
+          "rep": "rep_2",
+          "failed_rules": []
+        },
+        {
+          "id": "acc_113",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "signal_freshness",
+            "stale_contact"
+          ]
+        },
+        {
+          "id": "acc_114",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "signal_freshness",
+            "existing_customer",
+            "existing_owner"
+          ]
+        },
+        {
+          "id": "acc_115",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "company_size",
+            "industry",
+            "existing_owner"
+          ]
+        },
+        {
+          "id": "acc_116",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "existing_owner"
+          ]
+        },
+        {
+          "id": "acc_117",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "signal_freshness",
+            "existing_owner"
+          ]
+        },
+        {
+          "id": "acc_118",
+          "status": "routed",
+          "rep": "rep_6",
+          "failed_rules": []
+        },
+        {
+          "id": "acc_119",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "signal_freshness"
+          ]
+        },
+        {
+          "id": "acc_120",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "company_size",
+            "signal_freshness",
+            "industry",
+            "required_fields"
+          ]
+        },
+        {
+          "id": "acc_121",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "signal_freshness",
+            "industry"
+          ]
+        },
+        {
+          "id": "acc_122",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "signal_freshness"
+          ]
+        },
+        {
+          "id": "acc_123",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "existing_customer",
+            "existing_owner"
+          ]
+        },
+        {
+          "id": "acc_124",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "signal_freshness"
+          ]
+        },
+        {
+          "id": "acc_125",
+          "status": "unrouted",
+          "rep": null,
+          "failed_rules": []
+        },
+        {
+          "id": "acc_126",
+          "status": "routed",
+          "rep": "rep_3",
+          "failed_rules": []
+        },
+        {
+          "id": "acc_127",
+          "status": "routed",
+          "rep": "rep_2",
+          "failed_rules": []
+        },
+        {
+          "id": "acc_128",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "industry"
+          ]
+        },
+        {
+          "id": "acc_129",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "signal_freshness",
+            "stale_contact",
+            "existing_owner"
+          ]
+        },
+        {
+          "id": "acc_130",
+          "status": "routed",
+          "rep": "rep_4",
+          "failed_rules": []
+        },
+        {
+          "id": "acc_131",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "industry",
+            "stale_contact"
+          ]
+        },
+        {
+          "id": "acc_132",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "company_size",
+            "signal_freshness",
+            "industry"
+          ]
+        },
+        {
+          "id": "acc_133",
+          "status": "routed",
+          "rep": "rep_6",
+          "failed_rules": []
+        },
+        {
+          "id": "acc_134",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "signal_freshness",
+            "industry",
+            "existing_customer",
+            "existing_owner"
+          ]
+        },
+        {
+          "id": "acc_135",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "company_size"
+          ]
+        },
+        {
+          "id": "acc_136",
+          "status": "routed",
+          "rep": "rep_3",
+          "failed_rules": []
+        },
+        {
+          "id": "acc_137",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "industry"
+          ]
+        },
+        {
+          "id": "acc_138",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "stale_contact"
+          ]
+        },
+        {
+          "id": "acc_139",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "signal_freshness",
+            "industry"
+          ]
+        },
+        {
+          "id": "acc_140",
+          "status": "routed",
+          "rep": "rep_6",
+          "failed_rules": []
+        },
+        {
+          "id": "acc_141",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "industry"
+          ]
+        },
+        {
+          "id": "acc_142",
+          "status": "routed",
+          "rep": "rep_4",
+          "failed_rules": []
+        },
+        {
+          "id": "acc_143",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "signal_freshness",
+            "industry",
+            "stale_contact",
+            "existing_owner"
+          ]
+        },
+        {
+          "id": "acc_144",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "signal_freshness",
+            "industry"
+          ]
+        },
+        {
+          "id": "acc_145",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "existing_owner"
+          ]
+        },
+        {
+          "id": "acc_146",
+          "status": "routed",
+          "rep": "rep_7",
+          "failed_rules": []
+        },
+        {
+          "id": "acc_147",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "industry"
+          ]
+        },
+        {
+          "id": "acc_148",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "existing_customer",
+            "existing_owner"
+          ]
+        },
+        {
+          "id": "acc_149",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "company_size"
+          ]
+        },
+        {
+          "id": "acc_150",
+          "status": "routed",
+          "rep": "rep_2",
+          "failed_rules": []
+        },
+        {
+          "id": "acc_151",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "company_size",
+            "signal_freshness",
+            "stale_contact"
+          ]
+        },
+        {
+          "id": "acc_152",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "industry"
+          ]
+        },
+        {
+          "id": "acc_153",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "stale_contact"
+          ]
+        },
+        {
+          "id": "acc_154",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "company_size",
+            "industry"
+          ]
+        },
+        {
+          "id": "acc_155",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "industry"
+          ]
+        },
+        {
+          "id": "acc_156",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "signal_freshness"
+          ]
+        },
+        {
+          "id": "acc_157",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "industry"
+          ]
+        },
+        {
+          "id": "acc_158",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "company_size",
+            "signal_freshness",
+            "industry",
+            "existing_owner"
+          ]
+        },
+        {
+          "id": "acc_159",
+          "status": "routed",
+          "rep": "rep_2",
+          "failed_rules": []
+        },
+        {
+          "id": "acc_160",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "company_size",
+            "industry",
+            "existing_owner"
+          ]
+        },
+        {
+          "id": "acc_161",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "existing_owner"
+          ]
+        },
+        {
+          "id": "acc_162",
+          "status": "routed",
+          "rep": "rep_8",
+          "failed_rules": []
+        },
+        {
+          "id": "acc_163",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "signal_freshness"
+          ]
+        },
+        {
+          "id": "acc_164",
+          "status": "routed",
+          "rep": "rep_1",
+          "failed_rules": []
+        },
+        {
+          "id": "acc_165",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "signal_freshness"
+          ]
+        },
+        {
+          "id": "acc_166",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "existing_customer",
+            "stale_contact",
+            "existing_owner"
+          ]
+        },
+        {
+          "id": "acc_167",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "signal_freshness"
+          ]
+        },
+        {
+          "id": "acc_168",
+          "status": "routed",
+          "rep": "rep_2",
+          "failed_rules": []
+        },
+        {
+          "id": "acc_169",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "signal_freshness",
+            "industry"
+          ]
+        },
+        {
+          "id": "acc_170",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "company_size",
+            "industry"
+          ]
+        },
+        {
+          "id": "acc_171",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "signal_freshness",
+            "existing_owner"
+          ]
+        },
+        {
+          "id": "acc_172",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "industry",
+            "stale_contact"
+          ]
+        },
+        {
+          "id": "acc_173",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "signal_freshness",
+            "stale_contact"
+          ]
+        },
+        {
+          "id": "acc_174",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "company_size",
+            "industry",
+            "existing_owner"
+          ]
+        },
+        {
+          "id": "acc_175",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "company_size",
+            "signal_freshness"
+          ]
+        },
+        {
+          "id": "acc_176",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "company_size",
+            "signal_freshness"
+          ]
+        },
+        {
+          "id": "acc_177",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "industry"
+          ]
+        },
+        {
+          "id": "acc_178",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "industry"
+          ]
+        },
+        {
+          "id": "acc_179",
+          "status": "routed",
+          "rep": "rep_5",
+          "failed_rules": []
+        },
+        {
+          "id": "acc_180",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "existing_owner"
+          ]
+        },
+        {
+          "id": "acc_181",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "company_size",
+            "signal_freshness"
+          ]
+        },
+        {
+          "id": "acc_182",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "signal_freshness",
+            "existing_customer",
+            "stale_contact",
+            "existing_owner"
+          ]
+        },
+        {
+          "id": "acc_183",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "signal_freshness"
+          ]
+        },
+        {
+          "id": "acc_184",
+          "status": "routed",
+          "rep": "rep_8",
+          "failed_rules": []
+        },
+        {
+          "id": "acc_185",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "industry",
+            "existing_customer",
+            "existing_owner"
+          ]
+        },
+        {
+          "id": "acc_186",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "company_size",
+            "signal_freshness",
+            "stale_contact"
+          ]
+        },
+        {
+          "id": "acc_187",
+          "status": "unrouted",
+          "rep": null,
+          "failed_rules": []
+        },
+        {
+          "id": "acc_188",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "company_size"
+          ]
+        },
+        {
+          "id": "acc_189",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "signal_freshness",
+            "industry"
+          ]
+        },
+        {
+          "id": "acc_190",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "signal_freshness",
+            "industry",
+            "stale_contact"
+          ]
+        },
+        {
+          "id": "acc_191",
+          "status": "routed",
+          "rep": "rep_6",
+          "failed_rules": []
+        },
+        {
+          "id": "acc_192",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "signal_freshness",
+            "stale_contact"
+          ]
+        },
+        {
+          "id": "acc_193",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "stale_contact"
+          ]
+        },
+        {
+          "id": "acc_194",
+          "status": "routed",
+          "rep": "rep_1",
+          "failed_rules": []
+        },
+        {
+          "id": "acc_195",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "stale_contact"
+          ]
+        },
+        {
+          "id": "acc_196",
+          "status": "routed",
+          "rep": "rep_3",
+          "failed_rules": []
+        },
+        {
+          "id": "acc_197",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "signal_freshness",
+            "stale_contact"
+          ]
+        },
+        {
+          "id": "acc_198",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "existing_owner"
+          ]
+        },
+        {
+          "id": "acc_199",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "signal_freshness",
+            "industry",
+            "stale_contact"
+          ]
+        },
+        {
+          "id": "acc_200",
+          "status": "blocked",
+          "rep": null,
+          "failed_rules": [
+            "signal_freshness"
+          ]
+        }
+      ]
+    }
+  },
+  "diff": {
+    "counts": {
+      "added": 14,
+      "removed": 2,
+      "moved": 2,
+      "unchanged": 182
+    },
+    "changed": [
+      {
+        "id": "acc_013",
+        "change": "added",
+        "from": null,
+        "to": "rep_2",
+        "why": "Now passes: 199 employees is within 100 to 5000."
+      },
+      {
+        "id": "acc_014",
+        "change": "added",
+        "from": null,
+        "to": "rep_1",
+        "why": "Now passes: 100 employees is within 100 to 5000."
+      },
+      {
+        "id": "acc_018",
+        "change": "moved",
+        "from": "rep_1",
+        "to": "rep_2",
+        "why": "New rep: Theo Valcourt covers NA, mid-market. Maren Oduya would have been first choice but was already full."
+      },
+      {
+        "id": "acc_019",
+        "change": "added",
+        "from": null,
+        "to": "rep_2",
+        "why": "Now passes: Pricing page visit was 15 days ago, inside the 30-day window."
+      },
+      {
+        "id": "acc_037",
+        "change": "added",
+        "from": null,
+        "to": "rep_2",
+        "why": "Now passes: 130 employees is within 100 to 5000."
+      },
+      {
+        "id": "acc_060",
+        "change": "removed",
+        "from": "rep_2",
+        "to": null,
+        "why": "Still passes every rule but lost its place: Maren Oduya and Theo Valcourt (NA, mid-market) are already full with owned accounts and higher-priority signals."
+      },
+      {
+        "id": "acc_063",
+        "change": "added",
+        "from": null,
+        "to": "rep_5",
+        "why": "Now passes: Trial was 23 days ago, inside the 30-day window."
+      },
+      {
+        "id": "acc_068",
+        "change": "added",
+        "from": null,
+        "to": "rep_3",
+        "why": "Now passes: Trial was 15 days ago, inside the 30-day window."
+      },
+      {
+        "id": "acc_080",
+        "change": "removed",
+        "from": "rep_7",
+        "to": null,
+        "why": "Still passes every rule but lost its place: Priya Lindqvarn (APAC, mid-market) is already full with owned accounts and higher-priority signals."
+      },
+      {
+        "id": "acc_112",
+        "change": "added",
+        "from": null,
+        "to": "rep_2",
+        "why": "Now passes: 133 employees is within 100 to 5000."
+      },
+      {
+        "id": "acc_118",
+        "change": "added",
+        "from": null,
+        "to": "rep_6",
+        "why": "Now passes: Pricing page visit was 20 days ago, inside the 30-day window."
+      },
+      {
+        "id": "acc_146",
+        "change": "added",
+        "from": null,
+        "to": "rep_7",
+        "why": "Now passes: 175 employees is within 100 to 5000."
+      },
+      {
+        "id": "acc_150",
+        "change": "moved",
+        "from": "rep_1",
+        "to": "rep_2",
+        "why": "New rep: Theo Valcourt covers NA, mid-market. Maren Oduya would have been first choice but was already full."
+      },
+      {
+        "id": "acc_159",
+        "change": "added",
+        "from": null,
+        "to": "rep_2",
+        "why": "Now passes: Pricing page visit was 26 days ago, inside the 30-day window."
+      },
+      {
+        "id": "acc_162",
+        "change": "added",
+        "from": null,
+        "to": "rep_8",
+        "why": "Now passes: Trial was 30 days ago, inside the 30-day window."
+      },
+      {
+        "id": "acc_164",
+        "change": "added",
+        "from": null,
+        "to": "rep_1",
+        "why": "Now passes: Trial was 18 days ago, inside the 30-day window."
+      },
+      {
+        "id": "acc_179",
+        "change": "added",
+        "from": null,
+        "to": "rep_5",
+        "why": "Now passes: 123 employees is within 100 to 5000."
+      },
+      {
+        "id": "acc_184",
+        "change": "added",
+        "from": null,
+        "to": "rep_8",
+        "why": "Now passes: Hiring for a data role was 26 days ago, inside the 30-day window."
+      }
+    ]
+  }
+}
